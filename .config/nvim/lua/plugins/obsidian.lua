@@ -45,7 +45,7 @@ return {
       name = "fzf-lua",
     },
     templates = {
-      folder = "/Templates",
+      folder = "Templates",
       substitutions = {
         ["date-1"] = function()
           return os.date("%Y-%m-%d", os.time() - (60 * 60 * 24))
@@ -56,7 +56,6 @@ return {
       },
     },
     ui = { enable = false },
-    wiki_link_func = "use_alias_only",
     workspaces = {
       {
         name = "default",
