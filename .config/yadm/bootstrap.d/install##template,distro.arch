@@ -55,6 +55,7 @@ packages=(
     proxychains-ng
     rclone
     ripgrep
+    ripgrep-all
     socat
     sshfs
     sysstat
@@ -231,7 +232,7 @@ done
 mapfile -t packages < <(printf "%s\n" "${packages[@]}" | sort -u)
 
 sudo -k
-x $PACMAN -Syu --needed --devel "${packages[@]}"
+x $PACMAN -Syu --needed --noconfirm --devel "${packages[@]}"
 
 for package in "${packages[@]}"; do
     if [[ $package == "ipa-fonts" ]]; then
