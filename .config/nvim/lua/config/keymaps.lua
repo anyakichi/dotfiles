@@ -38,6 +38,9 @@ m("x", "*", 'y/\\V<C-R>"<CR><Cmd>set hlsearch<CR>', S)
 m("x", "#", 'y?\\V<C-R>"<CR><Cmd>set hlsearch<CR>', S)
 m("n", "<Esc><Esc>", "<Cmd>set nohlsearch<CR>", S)
 
+-- Show the last messages in the pager
+m("n", "<Space>.", "g<")
+
 m("n", "<C-n>", "gt")
 m("n", "<C-p>", "gT")
 m("n", "g<C-n>", "<Cmd>tablast<CR>", S)
