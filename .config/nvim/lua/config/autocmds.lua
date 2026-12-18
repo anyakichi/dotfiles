@@ -195,8 +195,6 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   end,
 })
 
--- Show command-line candidates as you type.  Nothing is inserted until <Tab>
--- is pressed, thanks to "noselect" in 'wildmode'.
 vim.api.nvim_create_autocmd("CmdlineChanged", {
   group = augroup,
   pattern = { ":", "/", "\\?" },
