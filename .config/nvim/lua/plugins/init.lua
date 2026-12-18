@@ -163,7 +163,18 @@ return {
       { "<Space>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
     },
   },
-  { "esmuellert/codediff.nvim", cmd = "CodeDiff" },
+  {
+    "esmuellert/codediff.nvim",
+    cmd = "CodeDiff",
+    opts = {
+      highlights = { char_brightness = 0.9 },
+      explorer = { initial_focus = "modified" },
+      history = { initial_focus = "modified" },
+      keymaps = {
+        view = { next_file = "<C-j>", prev_file = "<C-k>" },
+      },
+    },
+  },
   {
     "folke/snacks.nvim",
     priority = 1000,
