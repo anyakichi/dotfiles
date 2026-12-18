@@ -163,6 +163,7 @@ return {
       { "<Space>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
     },
   },
+  { "esmuellert/codediff.nvim", cmd = "CodeDiff" },
   {
     "folke/snacks.nvim",
     priority = 1000,
