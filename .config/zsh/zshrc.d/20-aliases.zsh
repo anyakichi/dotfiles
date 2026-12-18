@@ -28,6 +28,7 @@ alias g=fghq
 alias o='handlr open'
 alias picocom='picocom -e \\'
 alias vimdiff='vim +next "+execute \"DirDiff\" argv(0) argv(1)"'
+alias_alt vimdiff nvim -d
 alias zj=zellij
 
 if command -v systemd-run &>/dev/null; then

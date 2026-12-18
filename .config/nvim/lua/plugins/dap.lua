@@ -89,7 +89,6 @@ return {
         end
       end,
     },
-    "simrat39/rust-tools.nvim",
     "theHamsta/nvim-dap-virtual-text",
   },
   config = function()

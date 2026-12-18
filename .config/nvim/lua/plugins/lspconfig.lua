@@ -5,28 +5,8 @@ return {
     event = { "BufNewFile", "BufReadPre" },
     dependencies = {
       "b0o/SchemaStore.nvim",
-      { "folke/neoconf.nvim", opts = {} },
       { "folke/lazydev.nvim", ft = "lua", opts = {} },
       { "mason-org/mason.nvim", opts = {} },
-      {
-        "nvimdev/lspsaga.nvim",
-        opts = {
-          code_action = { keys = { quit = "<C-c>" } },
-          definition = { keys = { edit = "e" }, width = 0.9 },
-          lightbulb = {
-            virtual_text = false,
-          },
-          rename = {
-            in_select = false,
-            keys = {
-              quit = "<C-c>",
-            },
-          },
-          symbol_in_winbar = {
-            enable = false,
-          },
-        },
-      },
     },
     config = function()
       vim.lsp.config("*", {
@@ -62,17 +42,50 @@ return {
       vim.lsp.enable("yamlls")
       vim.lsp.enable("zls")
 
-      for type, text in pairs(require("config").icons.diagnostics) do
-        local hl = "DiagnosticSign" .. type
-        vim.fn.sign_define(hl, { text = text, texthl = hl })
+      -- Copilot via builtin inline completion (:help lsp-copilot).
+      -- Needs `npm install --global @github/copilot-language-server`.
+      if vim.fn.executable("copilot-language-server") == 1 then
+        vim.lsp.enable("copilot")
+        vim.lsp.inline_completion.enable()
+        vim.keymap.set("i", "<M-y>", function()
+          vim.lsp.inline_completion.get()
+        end, { desc = "Accept inline completion" })
+        vim.keymap.set("i", "<M-j>", function()
+          vim.lsp.inline_completion.select({ count = 1 })
+        end, { desc = "Next inline completion" })
+        vim.keymap.set("i", "<M-k>", function()
+          vim.lsp.inline_completion.select({ count = -1 })
+        end, { desc = "Previous inline completion" })
       end
+
+      local signs = {}
+      for type, text in pairs(require("config").icons.diagnostics) do
+        signs[vim.diagnostic.severity[type:upper()]] = text
+      end
+      vim.diagnostic.config({
+        signs = { text = signs },
+        jump = {
+          on_jump = function(diagnostic, bufnr)
+            if diagnostic then
+              vim.schedule(function()
+                vim.diagnostic.open_float({
+                  bufnr = bufnr,
+                  scope = "cursor",
+                  focus = false,
+                  border = "rounded",
+                })
+              end)
+            end
+          end,
+        },
+      })
 
       local opts = { noremap = true, silent = true }
 
       local prev_diag, next_diag = require("nvim-next.move").make_repeatable_pair(function(_)
-        require("lspsaga.diagnostic"):goto_prev()
+        vim.diagnostic.jump({ count = -vim.v.count1 })
       end, function(_)
-        require("lspsaga.diagnostic"):goto_next()
+        vim.diagnostic.jump({ count = vim.v.count1 })
       end)
       vim.keymap.set("n", "<Space>q", vim.diagnostic.setloclist, opts)
       vim.keymap.set("n", "[d", prev_diag, opts)
@@ -86,9 +99,10 @@ return {
           vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 
           opts = { buffer = ev.buf }
-          vim.keymap.set("n", "grn", "<Cmd>Lspsaga rename<CR>A", opts)
-          vim.keymap.set({ "n", "v" }, "gra", "<Cmd>Lspsaga code_action<CR>", opts)
-          vim.keymap.set("n", "K", "<cmd>Lspsaga hover_doc<CR>", opts)
+          -- grn, gra, grr, gri, grt and gO are builtin defaults (:help lsp-defaults)
+          vim.keymap.set("n", "K", function()
+            vim.lsp.buf.hover({ border = "rounded" })
+          end, opts)
           vim.keymap.set(
             "n",
             "g<C-d>",

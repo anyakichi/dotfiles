@@ -4,7 +4,6 @@ return {
   dependencies = {
     "hrsh7th/cmp-buffer",
     "hrsh7th/cmp-calc",
-    "hrsh7th/cmp-cmdline",
     "hrsh7th/cmp-emoji",
     "hrsh7th/cmp-nvim-lsp",
     "hrsh7th/cmp-path",
@@ -96,52 +95,5 @@ return {
       }),
     })
     require("cmp_git").setup()
-
-    local cmdline_mapping = {
-      ["<C-z>"] = {
-        c = cmp.config.disable,
-      },
-      ["<Tab>"] = {
-        c = cmp.config.disable,
-      },
-      ["<S-Tab>"] = {
-        c = cmp.config.disable,
-      },
-      ["<C-n>"] = {
-        c = cmp.config.disable,
-      },
-      ["<C-p>"] = {
-        c = cmp.config.disable,
-      },
-      ["<C-j>"] = {
-        c = function(fallback)
-          if cmp.visible() then
-            cmp.select_next_item({
-              behavior = cmp.SelectBehavior.Select,
-            })
-          else
-            fallback()
-          end
-        end,
-      },
-      ["<C-k>"] = {
-        c = function(fallback)
-          if cmp.visible() then
-            cmp.select_prev_item({
-              behavior = cmp.SelectBehavior.Select,
-            })
-          else
-            fallback()
-          end
-        end,
-      },
-    }
-
-    cmp.setup.cmdline("/", {
-      mapping = cmp.mapping.preset.cmdline(cmdline_mapping),
-      sources = {
-        { name = "buffer" },
-      },
-    })
   end,
 }

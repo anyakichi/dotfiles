@@ -195,6 +195,15 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   end,
 })
 
+-- Complete search patterns from the buffer as you type
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+  group = augroup,
+  pattern = { "/", "?" },
+  callback = function()
+    vim.fn.wildtrigger()
+  end,
+})
+
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   callback = function()

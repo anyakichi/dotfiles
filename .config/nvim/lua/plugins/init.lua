@@ -268,30 +268,15 @@ return {
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
   },
   { "j-hui/fidget.nvim", event = "LspAttach", opts = {} },
-  {
-    "jackMort/ChatGPT.nvim",
-    cmd = { "ChatGPT", "ChatGPTRun" },
-    dependencies = {
-      "MunifTanjim/nui.nvim",
-      "nvim-telescope/telescope.nvim",
-    },
-    opts = { api_key_cmd = "pass chatgpt" },
-  },
   { "jamessan/vim-gnupg", lazy = false },
   {
     "junegunn/vim-easy-align",
     keys = { { "ga", "<Plug>(EasyAlign)", mode = { "n", "x" } } },
   },
   { "lambdalisue/suda.vim", cmd = { "SudaRead", "SudaWrite" } },
-  { "mbbill/undotree", cmd = "UndotreeToggle" },
   { "mrcjkb/rustaceanvim", version = "*", lazy = false },
   { "nvim-lua/plenary.nvim", lazy = true },
-  {
-    "nvim-telescope/telescope.nvim",
-    cmd = "Telescope",
-  },
   { "rescript-lang/vim-rescript", ft = "rescript" },
-  { "rust-lang/rust.vim", ft = "rust" },
   { "sindrets/diffview.nvim", cmd = "DiffviewOpen" },
   {
     "stevearc/conform.nvim",
@@ -365,7 +350,6 @@ return {
     end,
   },
   { "tpope/vim-repeat", event = "VeryLazy" },
-  { "tyru/capture.vim", cmd = "Capture" },
   {
     "vim-jp/autofmt",
     event = "VeryLazy",
@@ -374,7 +358,6 @@ return {
       vim.g.autofmt_allow_over_tw = 2
     end,
   },
-  { "will133/vim-dirdiff", lazy = false },
   {
     "windwp/nvim-autopairs",
     event = "VeryLazy",
