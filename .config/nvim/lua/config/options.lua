@@ -63,7 +63,9 @@ vim.opt.foldnestmax = 3
 vim.opt.foldtext = "v:lua.Foldtext()"
 
 -- Command line
-vim.opt.wildmode = "longest:full,full"
+-- "noselect" applies to the menu shown automatically by wildtrigger()
+vim.opt.wildmode = "noselect,longest:full,full"
+vim.opt.wildignorecase = true
 
 -- Visual mode
 vim.opt.virtualedit = "block"

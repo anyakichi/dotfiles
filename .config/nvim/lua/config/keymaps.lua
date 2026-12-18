@@ -202,6 +202,18 @@ end, E)
 m("c", "<C-_>", util.curry(relpath), E)
 m("c", "<C-r><C-_>", util.curry(relpath), E)
 
+-- Keep history navigation while the completion menu is shown automatically
+for _, key in ipairs({ "<Up>", "<Down>", "<C-p>", "<C-n>" }) do
+  m("c", key, function()
+    return vim.fn.wildmenumode() == 1 and "<C-e>" .. key or key
+  end, E)
+end
+
+-- Accept the selected candidate and show the candidates that follow it
+m("c", "<C-y>", function()
+  return vim.fn.wildmenumode() == 1 and "<C-y><Cmd>call wildtrigger()<CR>" or "<C-y>"
+end, E)
+
 m("c", "<C-j>", function()
   if vim.fn.wildmenumode() == 1 then
     return "<C-n>"
