@@ -35,6 +35,7 @@ vim.opt.completeopt = "menuone,preview"
 vim.opt.pumheight = 10
 
 -- Appearance
+vim.opt.cmdheight = 0
 vim.opt.cursorline = true
 vim.opt.laststatus = 0
 vim.opt.statusline = "─"
