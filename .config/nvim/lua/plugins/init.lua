@@ -204,6 +204,21 @@ return {
         mode = { "n", "t" },
       },
       {
+        [[<C-\><C-\>]],
+        function()
+          local term = Snacks.terminal.get(nil, { create = false })
+          if not term or not term:win_valid() then
+            return
+          end
+          local small = math.floor(vim.o.lines * 0.25)
+          -- A height beyond the screen is clamped to the maximum available
+          local height = vim.api.nvim_win_get_height(term.win) > small + 1 and small or vim.o.lines
+          vim.api.nvim_win_resize(term.win, -1, height, { anchor = "bottom" })
+        end,
+        desc = "Maximize Terminal",
+        mode = { "n", "t" },
+      },
+      {
         "<Space>n",
         function()
           Snacks.notifier.show_history()
