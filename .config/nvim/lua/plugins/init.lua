@@ -136,34 +136,6 @@ return {
   },
   { "chentoast/marks.nvim", event = "VeryLazy", opts = {} },
   {
-    "coder/claudecode.nvim",
-    opts = {
-      diff_opts = {
-        open_in_current_tab = false,
-      },
-    },
-    keys = {
-      { "<Space>a", nil, desc = "AI/Claude Code" },
-      { "<C-,>", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude", mode = { "n", "t" } },
-      { "<Space>ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
-      { "<Space>af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
-      { "<Space>ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
-      { "<Space>aC", "<cmd>ClaudeCode --continue<cr>", desc = "Continue Claude" },
-      { "<Space>am", "<cmd>ClaudeCodeSelectModel<cr>", desc = "Select Claude model" },
-      { "<Space>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Add current buffer" },
-      { "<Space>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Send to Claude" },
-      {
-        "<Space>as",
-        "<cmd>ClaudeCodeTreeAdd<cr>",
-        desc = "Add file",
-        ft = { "NvimTree", "neo-tree", "oil", "minifiles", "netrw" },
-      },
-      -- Diff management
-      { "<Space>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Accept diff" },
-      { "<Space>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Deny diff" },
-    },
-  },
-  {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
     opts = {
@@ -184,6 +156,14 @@ return {
       indent = { enabled = true },
       notifier = { enabled = true, width = { min = 40, max = 0.95 } },
       scope = { enabled = true },
+      styles = {
+        terminal = {
+          wo = {
+            -- Use the editor background instead of NormalFloat
+            winhighlight = "Normal:Normal,NormalNC:NormalNC,WinBar:SnacksWinBar,WinBarNC:SnacksWinBarNC,WinSeparator:SnacksWinSeparator",
+          },
+        },
+      },
       words = { enabled = true },
       zen = {
         toggles = {
@@ -205,6 +185,22 @@ return {
           Snacks.terminal(nil, { win = { height = 0.25 } })
         end,
         desc = "Toggle Terminal",
+        mode = { "n", "t" },
+      },
+      {
+        [[<C-,>]],
+        function()
+          local term, created = Snacks.terminal.get(nil, { win = { height = 0.25 } })
+          if not term or created then
+            return
+          end
+          if vim.api.nvim_get_current_win() == term.win then
+            vim.cmd.wincmd("p")
+          else
+            term:show():focus()
+          end
+        end,
+        desc = "Focus Terminal",
         mode = { "n", "t" },
       },
       {
