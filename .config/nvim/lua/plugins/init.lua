@@ -39,7 +39,6 @@ return {
       },
     },
   },
-  { "NvChad/nvim-colorizer.lua", keys = { { "<Space>C", "<Cmd>ColorizerToggle<CR>" } }, opts = {} },
   {
     "abecodes/tabout.nvim",
     keys = {
