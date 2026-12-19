@@ -159,6 +159,12 @@ if [[ -n "${TMUX}" ]]; then
     alias waypipe=waypiper
 fi
 
+# In Neovim's :terminal, hide tmux from Claude Code: it would wrap OSC 52 in
+# tmux passthrough, which the terminal cannot parse and prints on the screen.
+if [[ -n "${NVIM}" && -n "${TMUX}" ]]; then
+    alias claude='env -u TMUX -u TMUX_PANE claude'
+fi
+
 # Global aliases
 alias -g C='|tclip'
 alias -g G='|rg'
