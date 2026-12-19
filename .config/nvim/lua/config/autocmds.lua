@@ -364,3 +364,18 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     vim.cmd("silent %!pdftotext -nopgbrk -layout '%' -")
   end,
 })
+
+-- Forward OSC 52 from programs in :terminal to the outer terminal.
+vim.api.nvim_create_autocmd("TermRequest", {
+  group = augroup,
+  callback = function(ev)
+    local b64 = ev.data.sequence:match("^\027%]52;[^;]*;(.+)$")
+    if not b64 or b64 == "?" then
+      return
+    end
+    local ok, text = pcall(vim.base64.decode, b64)
+    if ok then
+      vim.fn.setreg("+", text)
+    end
+  end,
+})
