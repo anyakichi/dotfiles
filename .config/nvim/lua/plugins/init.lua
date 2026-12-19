@@ -137,6 +137,7 @@ return {
   {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
+    keys = { { "<Space>,", "<Cmd>CodeDiff<CR>" } },
     opts = {
       highlights = { char_brightness = 0.9 },
       explorer = { initial_focus = "modified" },
