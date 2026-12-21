@@ -160,7 +160,9 @@ return {
         terminal = {
           wo = {
             -- Use the editor background instead of NormalFloat
-            winhighlight = "Normal:Normal,NormalNC:NormalNC,WinBar:SnacksWinBar,WinBarNC:SnacksWinBarNC,WinSeparator:SnacksWinSeparator",
+            winhighlight = "Normal:Normal,NormalNC:NormalNC,WinBar:TermWinBar,WinBarNC:TermWinBarNC,WinSeparator:SnacksWinSeparator",
+            -- A filled bar marks the window as a terminal inside Neovim
+            winbar = "  %{exists('b:snacks_terminal') ? b:snacks_terminal.id : ''}: %{get(b:, 'term_title', '')}",
           },
         },
       },

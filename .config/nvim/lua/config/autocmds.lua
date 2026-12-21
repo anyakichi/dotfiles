@@ -121,6 +121,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.api.nvim_set_hl(0, "LspInformationText", { reverse = true })
     vim.api.nvim_set_hl(0, "StatusLine", { link = "Normal" })
     vim.api.nvim_set_hl(0, "StatusLineNC", { link = "StatusLine" })
+    vim.api.nvim_set_hl(0, "TermWinBar", { fg = "#1b2b34", bg = "#6699cc", bold = true })
+    vim.api.nvim_set_hl(0, "TermWinBarNC", { fg = "#1b2b34", bg = "#65737e" })
 
     vim.api.nvim_set_hl(0, "IndentBlanklineSpaceChar", { fg = "#4f5b66", nocombine = true })
 
