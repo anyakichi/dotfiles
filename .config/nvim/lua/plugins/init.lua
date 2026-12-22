@@ -184,21 +184,8 @@ return {
       {
         [[<C-.>]],
         function()
-          Snacks.terminal(nil, { win = { height = 0.25 } })
-        end,
-        desc = "Toggle Terminal",
-        mode = { "n", "t" },
-      },
-      {
-        [[<C-,>]],
-        function()
           local term, created = Snacks.terminal.get(nil, { win = { height = 0.25 } })
-          if not term or created then
-            return
-          end
-          if vim.api.nvim_get_current_win() == term.win then
-            vim.cmd.wincmd("p")
-          else
+          if term and not created then
             term:show():focus()
           end
         end,
@@ -206,18 +193,54 @@ return {
         mode = { "n", "t" },
       },
       {
-        [[<C-\><C-\>]],
+        [[<C-,>]],
         function()
           local term = Snacks.terminal.get(nil, { create = false })
-          if not term or not term:win_valid() then
+          if not term or vim.api.nvim_get_current_win() ~= term.win then
+            return
+          end
+          -- Restore the size in case the terminal is maximized
+          local small = math.floor(vim.o.lines * 0.25)
+          if vim.api.nvim_win_get_height(term.win) > small + 1 then
+            vim.api.nvim_win_resize(term.win, -1, small, { anchor = "bottom" })
+          end
+          vim.cmd.wincmd("p")
+          if vim.api.nvim_get_current_win() == term.win then
+            vim.cmd.wincmd("w")
+          end
+        end,
+        desc = "Unfocus Terminal",
+        mode = { "n", "t" },
+      },
+      {
+        [[<C-\><C-f>]],
+        function()
+          local term, created = Snacks.terminal.get(nil, { win = { height = 0.25 } })
+          if not term then
             return
           end
           local small = math.floor(vim.o.lines * 0.25)
+          local maximized = not created
+            and term:win_valid()
+            and vim.api.nvim_win_get_height(term.win) > small + 1
+          if not maximized and not created then
+            term:show():focus()
+          end
           -- A height beyond the screen is clamped to the maximum available
-          local height = vim.api.nvim_win_get_height(term.win) > small + 1 and small or vim.o.lines
-          vim.api.nvim_win_resize(term.win, -1, height, { anchor = "bottom" })
+          vim.api.nvim_win_resize(term.win, -1, maximized and small or vim.o.lines, { anchor = "bottom" })
         end,
         desc = "Maximize Terminal",
+        mode = { "n", "t" },
+      },
+      {
+        [[<C-\><C-x>]],
+        function()
+          local term = Snacks.terminal.get(nil, { create = false })
+          if term then
+            term:hide()
+          end
+        end,
+        desc = "Close Terminal",
         mode = { "n", "t" },
       },
       {
