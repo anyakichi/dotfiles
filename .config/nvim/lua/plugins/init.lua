@@ -1,3 +1,18 @@
+-- Get the snacks terminal for use in the current tab page.  A terminal shown
+-- in another tab page is hidden there, so that showing it brings it here.
+local function tab_terminal()
+  local term, created = Snacks.terminal.get(nil, { win = { height = 0.25 } })
+  if
+    term
+    and not created
+    and term:win_valid()
+    and vim.api.nvim_win_get_tabpage(term.win) ~= vim.api.nvim_get_current_tabpage()
+  then
+    term:hide()
+  end
+  return term, created
+end
+
 return {
   {
     "mhartington/oceanic-next",
@@ -184,7 +199,7 @@ return {
       {
         [[<C-.>]],
         function()
-          local term, created = Snacks.terminal.get(nil, { win = { height = 0.25 } })
+          local term, created = tab_terminal()
           if term and not created then
             term:show():focus()
           end
@@ -215,7 +230,7 @@ return {
       {
         [[<C-\><C-f>]],
         function()
-          local term, created = Snacks.terminal.get(nil, { win = { height = 0.25 } })
+          local term, created = tab_terminal()
           if not term then
             return
           end
