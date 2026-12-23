@@ -150,19 +150,6 @@ return {
   },
   { "chentoast/marks.nvim", event = "VeryLazy", opts = {} },
   {
-    "esmuellert/codediff.nvim",
-    cmd = "CodeDiff",
-    keys = { { "<Space>,", "<Cmd>CodeDiff<CR>" } },
-    opts = {
-      highlights = { char_brightness = 0.9 },
-      explorer = { initial_focus = "modified" },
-      history = { initial_focus = "modified" },
-      keymaps = {
-        view = { next_file = "<C-j>", prev_file = "<C-k>" },
-      },
-    },
-  },
-  {
     "folke/snacks.nvim",
     priority = 1000,
     lazy = false,
@@ -340,7 +327,46 @@ return {
   { "mrcjkb/rustaceanvim", version = "*", lazy = false },
   { "nvim-lua/plenary.nvim", lazy = true },
   { "rescript-lang/vim-rescript", ft = "rescript" },
-  { "sindrets/diffview.nvim", cmd = "DiffviewOpen" },
+  {
+    "sindrets/diffview.nvim",
+    cmd = { "DiffviewOpen", "DiffviewFileHistory" },
+    keys = {
+      {
+        "<Space>,",
+        function()
+          if require("diffview.lib").get_current_view() then
+            vim.cmd.DiffviewClose()
+          else
+            vim.cmd.DiffviewOpen()
+          end
+        end,
+        desc = "Toggle Diffview",
+      },
+    },
+    opts = function()
+      local actions = require("diffview.actions")
+      local entry_keys = {
+        { "n", "<C-j>", actions.select_next_entry, { desc = "Open the diff for the next file" } },
+        { "n", "<C-k>", actions.select_prev_entry, { desc = "Open the diff for the previous file" } },
+      }
+      return {
+        keymaps = {
+          view = entry_keys,
+          file_panel = entry_keys,
+          file_history_panel = entry_keys,
+        },
+        hooks = {
+          -- Start in the diff rather than in the file panel.
+          view_opened = function(view)
+            local win = view.cur_layout and view.cur_layout:get_main_win()
+            if win and vim.api.nvim_win_is_valid(win.id) then
+              vim.api.nvim_set_current_win(win.id)
+            end
+          end,
+        },
+      }
+    end,
+  },
   {
     "stevearc/conform.nvim",
     cmd = { "ConformInfo" },
