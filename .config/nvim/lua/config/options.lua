@@ -7,6 +7,7 @@ if os.getenv("COLORTERM") == "truecolor" then
 end
 vim.opt.pumblend = 20
 vim.opt.winblend = 20
+vim.cmd.colorscheme("oceanic")
 
 -- Indentation
 vim.opt.autoindent = true

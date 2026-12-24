@@ -14,16 +14,6 @@ local function tab_terminal()
 end
 
 return {
-  {
-    "mhartington/oceanic-next",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.g.oceanic_next_terminal_bold = 1
-      vim.cmd([[colorscheme OceanicNext]])
-    end,
-  },
-
   { "AndrewRadev/linediff.vim", cmd = "Linediff" },
   {
     "FabijanZulj/blame.nvim",
