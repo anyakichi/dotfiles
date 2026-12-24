@@ -343,6 +343,22 @@ return {
         desc = "Toggle Diffview",
       },
     },
+    init = function()
+      -- Diffview only notices changes to the index and buffer writes, so also
+      -- refresh when changes may have been made in a terminal or outside nvim.
+      vim.api.nvim_create_autocmd({ "FocusGained", "TermLeave", "TermClose" }, {
+        group = vim.api.nvim_create_augroup("DiffviewRefresh", {}),
+        callback = function()
+          if not package.loaded["diffview"] then
+            return
+          end
+          local view = require("diffview.lib").get_current_view()
+          if view and view.update_files then
+            view:update_files()
+          end
+        end,
+      })
+    end,
     opts = function()
       local actions = require("diffview.actions")
       local entry_keys = {
