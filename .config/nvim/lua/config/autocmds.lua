@@ -135,6 +135,13 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.api.nvim_set_hl(0, "mailQuoted6", { link = "mailQuoted3" })
 
     vim.api.nvim_set_hl(0, "RenderMarkdownCode", { bg = "#2c3640" })
+
+    local type_hl = vim.api.nvim_get_hl(0, { name = "Type", link = false })
+    vim.api.nvim_set_hl(
+      0,
+      "DiffviewFilePanelSelected",
+      { fg = type_hl.fg, bold = true, reverse = true }
+    )
   end,
 })
 
