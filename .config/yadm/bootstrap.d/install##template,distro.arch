@@ -105,10 +105,10 @@ packages_devel=(
     stylua
     systemd-lsp
     tailwindcss-language-server
-    taplo-cli
     tcpdump
     texlab
     tofu-ls-bin
+    tombi
     tree-sitter-cli
     tree-sitter-grammars
     typescript-language-server

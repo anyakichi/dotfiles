@@ -34,7 +34,7 @@ return {
       vim.lsp.enable("rescriptls")
       vim.lsp.enable("systemd_ls")
       vim.lsp.enable("tailwindcss")
-      vim.lsp.enable("taplo")
+      vim.lsp.enable("tombi")
       vim.lsp.enable("texlab")
       vim.lsp.enable("tofuls")
       vim.lsp.enable("ts_ls")
