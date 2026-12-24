@@ -35,6 +35,7 @@ local c = dark
       git_change = "#6699cc",
       git_change_bg = "#27384f",
       git_delete = "#ec5f67",
+      warning = "#fac863",
     }
   or {
     base00 = "#f5f7fa",
@@ -64,12 +65,23 @@ local c = dark
     git_change = "#2f5f8f",
     git_change_bg = "#dde6ee",
     git_delete = "#a8323a",
+    warning = "#96700f",
   }
 
 -- The same in both variants: text on an accent-colored background, and a
 -- muted background.
 c.ink = "#1b2b34"
 c.dim = "#65737e"
+
+-- Mix a color into the background: 0 is the background, 1 is the color.
+local function tint(color, alpha)
+  local function channel(i)
+    local fg = tonumber(color:sub(i, i + 1), 16)
+    local bg = tonumber(c.base00:sub(i, i + 1), 16)
+    return math.floor(fg * alpha + bg * (1 - alpha) + 0.5)
+  end
+  return string.format("#%02x%02x%02x", channel(2), channel(4), channel(6))
+end
 
 -- A string is a link to that group.
 local groups = {
@@ -87,7 +99,7 @@ local groups = {
   ColorColumn = { bg = c.base01 },
   LineNr = { fg = c.base03, bg = c.base00 },
   CursorLineNr = { fg = c.base03, bg = c.base01, bold = true },
-  SignColumn = { fg = c.base00, bg = c.base00 },
+  SignColumn = { fg = c.base03, bg = c.base00 },
   FoldColumn = { fg = c.blue, bg = c.base00 },
   Folded = { fg = c.base03, bg = c.base01 },
   Visual = { bg = c.base02 },
@@ -97,6 +109,7 @@ local groups = {
   CurSearch = "IncSearch",
   QuickFixLine = { bg = c.base02, bold = true },
   MatchParen = { fg = c.base05, bg = c.base03, bold = true },
+  WinSeparator = { fg = c.base02 },
   StatusLine = "Normal",
   StatusLineNC = "StatusLine",
   WinBar = "StatusLine",
@@ -112,7 +125,7 @@ local groups = {
   Directory = { fg = c.blue },
   Title = { fg = c.blue, bold = true },
   ErrorMsg = { fg = c.red, bg = c.base00 },
-  WarningMsg = { fg = c.red },
+  WarningMsg = { fg = c.warning },
   ModeMsg = { fg = c.green },
   MoreMsg = { fg = c.green },
   OkMsg = { fg = c.green },
@@ -177,16 +190,20 @@ local groups = {
 
   -- Diagnostics
   DiagnosticError = { fg = c.red },
-  DiagnosticWarn = { fg = c.yellow },
+  DiagnosticWarn = { fg = c.warning },
   DiagnosticInfo = { fg = c.cyan },
   DiagnosticHint = { fg = c.blue },
   DiagnosticOk = { fg = c.green },
   DiagnosticSignError = { fg = c.red },
-  DiagnosticSignWarn = { fg = c.yellow },
+  DiagnosticSignWarn = { fg = c.warning },
   DiagnosticSignHint = { fg = c.cyan },
   DiagnosticFloatingError = { fg = c.red },
-  DiagnosticFloatingWarn = { fg = c.yellow },
+  DiagnosticFloatingWarn = { fg = c.warning },
   DiagnosticFloatingHint = { fg = c.cyan },
+  DiagnosticVirtualTextError = { fg = c.red, bg = tint(c.red, 0.1) },
+  DiagnosticVirtualTextWarn = { fg = c.warning, bg = tint(c.warning, 0.1) },
+  DiagnosticVirtualTextInfo = { fg = c.cyan, bg = tint(c.cyan, 0.1) },
+  DiagnosticVirtualTextHint = { fg = c.blue, bg = tint(c.blue, 0.1) },
   DiagnosticUnderlineError = { sp = c.red, undercurl = true },
   DiagnosticUnderlineWarn = { sp = c.yellow, undercurl = true },
   DiagnosticUnderlineInfo = { sp = c.cyan, undercurl = true },
