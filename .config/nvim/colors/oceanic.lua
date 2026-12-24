@@ -35,7 +35,9 @@ local c = dark
       git_change = "#6699cc",
       git_change_bg = "#27384f",
       git_delete = "#ec5f67",
-      warning = "#fac863",
+      comment = "#65737e",
+      search = "#fac863",
+      ink = "#1b2b34",
     }
   or {
     base00 = "#f5f7fa",
@@ -46,14 +48,14 @@ local c = dark
     base05 = "#4f5b66",
     base06 = "#343d46",
     base07 = "#1b2b34",
-    red = "#d0545b",
-    orange = "#db804d",
-    yellow = "#dcb057",
-    green = "#87af82",
-    cyan = "#569e9d",
-    blue = "#5a87b4",
-    purple = "#ad82ad",
-    brown = "#966a5b",
+    red = "#ca3f47",
+    orange = "#c1561a",
+    yellow = "#9c6d10",
+    green = "#4d7d47",
+    cyan = "#3f7b7a",
+    blue = "#4975a1",
+    purple = "#975d97",
+    brown = "#855e51",
 
     fg = "#1b2b34",
     code_bg = "#e9ecf0",
@@ -65,12 +67,13 @@ local c = dark
     git_change = "#2f5f8f",
     git_change_bg = "#dde6ee",
     git_delete = "#a8323a",
-    warning = "#96700f",
+    comment = "#788195",
+    search = "#dcb057",
+    ink = "#f5f7fa",
   }
 
--- The same in both variants: text on an accent-colored background, and a
--- muted background.
-c.ink = "#1b2b34"
+-- The same in both variants
+c.dark = "#1b2b34"
 c.dim = "#65737e"
 
 -- Mix a color into the background: 0 is the background, 1 is the color.
@@ -101,11 +104,11 @@ local groups = {
   CursorLineNr = { fg = c.base03, bg = c.base01, bold = true },
   SignColumn = { fg = c.base03, bg = c.base00 },
   FoldColumn = { fg = c.blue, bg = c.base00 },
-  Folded = { fg = c.base03, bg = c.base01 },
+  Folded = { fg = c.comment, bg = c.base01 },
   Visual = { bg = c.base02 },
   VisualNOS = { fg = c.red },
-  Search = { fg = c.ink, bg = c.yellow },
-  IncSearch = { fg = c.base01, bg = c.orange },
+  Search = { fg = c.dark, bg = c.search },
+  IncSearch = { fg = dark and c.base01 or c.ink, bg = c.orange },
   CurSearch = "IncSearch",
   QuickFixLine = { bg = c.base02, bold = true },
   MatchParen = { fg = c.base05, bg = c.base03, bold = true },
@@ -114,18 +117,18 @@ local groups = {
   StatusLineNC = "StatusLine",
   WinBar = "StatusLine",
   WinBarNC = "StatusLineNC",
-  TabLine = { fg = c.base03, bg = c.base01 },
-  TabLineFill = { fg = c.base03, bg = c.base01 },
+  TabLine = { fg = c.comment, bg = c.base01 },
+  TabLineFill = { fg = c.comment, bg = c.base01 },
   TabLineSel = { fg = c.green, bg = c.base01, bold = true },
   Pmenu = { fg = c.base04, bg = c.base01 },
   PmenuSel = { fg = c.ink, bg = c.blue, blend = 0 },
   PmenuSbar = { bg = c.base02 },
   PmenuThumb = { bg = c.base07 },
-  WildMenu = { fg = c.base07, bg = c.blue },
+  WildMenu = { fg = c.ink, bg = c.blue },
   Directory = { fg = c.blue },
   Title = { fg = c.blue, bold = true },
   ErrorMsg = { fg = c.red, bg = c.base00 },
-  WarningMsg = { fg = c.warning },
+  WarningMsg = { fg = c.yellow },
   ModeMsg = { fg = c.green },
   MoreMsg = { fg = c.green },
   OkMsg = { fg = c.green },
@@ -138,7 +141,7 @@ local groups = {
   TermWinBarNC = { fg = c.ink, bg = c.dim },
 
   -- Syntax
-  Comment = { fg = c.base03 },
+  Comment = { fg = c.comment },
   Constant = { fg = c.orange },
   String = { fg = c.green },
   Character = { fg = c.red },
@@ -190,18 +193,18 @@ local groups = {
 
   -- Diagnostics
   DiagnosticError = { fg = c.red },
-  DiagnosticWarn = { fg = c.warning },
+  DiagnosticWarn = { fg = c.yellow },
   DiagnosticInfo = { fg = c.cyan },
   DiagnosticHint = { fg = c.blue },
   DiagnosticOk = { fg = c.green },
   DiagnosticSignError = { fg = c.red },
-  DiagnosticSignWarn = { fg = c.warning },
+  DiagnosticSignWarn = { fg = c.yellow },
   DiagnosticSignHint = { fg = c.cyan },
   DiagnosticFloatingError = { fg = c.red },
-  DiagnosticFloatingWarn = { fg = c.warning },
+  DiagnosticFloatingWarn = { fg = c.yellow },
   DiagnosticFloatingHint = { fg = c.cyan },
   DiagnosticVirtualTextError = { fg = c.red, bg = tint(c.red, 0.1) },
-  DiagnosticVirtualTextWarn = { fg = c.warning, bg = tint(c.warning, 0.1) },
+  DiagnosticVirtualTextWarn = { fg = c.yellow, bg = tint(c.yellow, 0.1) },
   DiagnosticVirtualTextInfo = { fg = c.cyan, bg = tint(c.cyan, 0.1) },
   DiagnosticVirtualTextHint = { fg = c.blue, bg = tint(c.blue, 0.1) },
   DiagnosticUnderlineError = { sp = c.red, undercurl = true },
