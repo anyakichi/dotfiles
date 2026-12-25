@@ -272,10 +272,43 @@ return {
   { "folke/which-key.nvim", event = "VeryLazy", opts = {} },
   {
     "https://codeberg.org/andyg/leap.nvim",
-    keys = {
-      { "f", "<Plug>(leap-forward-to)", mode = { "n", "o", "x" }, desc = "Leap forward to" },
-      { "F", "<Plug>(leap-backward-to)", mode = { "n", "o", "x" }, desc = "Leap backward to" },
-    },
+    keys = function()
+      -- Search the whole window, landing on the match (f) or next to it (F).
+      -- The jump is registered with nvim-next, so that its ; and , repeat it.
+      local function leap(offset)
+        local function move(backward)
+          return function(opts)
+            if opts.repeating then
+              local key, opposite_key = ";", ","
+              if backward then
+                key, opposite_key = opposite_key, key
+              end
+              require("leap").leap({
+                ["repeat"] = true,
+                backward = backward,
+                opts = require("leap.user").with_traversal_keys(key, opposite_key),
+              })
+            else
+              require("leap").leap({
+                windows = { vim.api.nvim_get_current_win() },
+                inclusive = true,
+                offset = offset,
+              })
+            end
+          end
+        end
+
+        return function()
+          local _, next = require("nvim-next.move").make_repeatable_pair(move(true), move(false))
+          return next()
+        end
+      end
+
+      return {
+        { "f", leap(), mode = { "n", "o", "x" }, desc = "Leap to" },
+        { "F", leap({ -1 }), mode = { "n", "o", "x" }, desc = "Leap till" },
+      }
+    end,
   },
   {
     "hat0uma/csvview.nvim",

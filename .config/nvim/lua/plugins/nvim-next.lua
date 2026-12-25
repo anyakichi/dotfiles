@@ -10,6 +10,10 @@ return {
 
     local next_move = require("nvim-next.move")
 
+    -- nvim-next maps ; and , in Normal and Visual mode only.
+    vim.keymap.set("o", ";", next_move.repeat_last_move_forward, { desc = "nvim-next" })
+    vim.keymap.set("o", ",", next_move.repeat_last_move_opposite_backward, { desc = "nvim-prev" })
+
     local function define_move(pkey, pcmd, nkey, ncmd)
       local prev, next = next_move.make_repeatable_pair(function(_)
         local status, err = pcall(vim.cmd, pcmd)
